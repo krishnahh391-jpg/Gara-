@@ -5,28 +5,58 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MAYANK STREAM</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#090b10;color:white;font-family:Arial,sans-serif}
-header{padding:20px;display:flex;justify-content:space-between;align-items:center;background:#10131c}
-.logo{font-size:23px;font-weight:bold;color:#e50914}
-nav a{color:white;text-decoration:none;margin-left:12px;font-size:13px}
-.hero{padding:65px 22px 55px;background:linear-gradient(90deg,#090b10,#25202c,#090b10)}
-.hero h1{font-size:36px;margin-bottom:12px}
-.hero p{color:#ccc;margin-bottom:20px}
-.btn{background:#e50914;color:white;border:0;padding:12px 22px;border-radius:5px;font-weight:bold}
-section{padding:24px 16px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#08090d;color:white;font-family:Arial,sans-serif}
+header{height:65px;background:#101116;display:flex;
+align-items:center;justify-content:space-between;padding:0 16px;
+position:sticky;top:0;z-index:10}
+.logo{color:#e50914;font-size:21px;font-weight:900}
+nav{display:flex;gap:13px}
+nav a{color:white;text-decoration:none;font-size:12px}
+.hero{padding:65px 22px 55px;
+background:linear-gradient(90deg,#08090d,#25203a,#11121b)}
+.hero small{color:#e50914;font-weight:bold}
+.hero h1{font-size:38px;margin:17px 0}
+.hero p{color:#ccc;line-height:1.6}
+.btn{background:#e50914;color:white;border:0;padding:13px 22px;
+border-radius:5px;font-weight:bold;margin-top:20px}
+section{padding:25px 16px}
 h2{font-size:21px;margin-bottom:17px}
+.search{width:100%;padding:14px;background:#191b25;
+border:1px solid #393b45;border-radius:7px;color:white;
+font-size:15px;margin-bottom:12px}
+.filters{display:flex;gap:9px;overflow-x:auto;padding:5px 0 12px}
+.filters button{background:#20222b;color:white;border:1px solid #444;
+padding:10px 14px;border-radius:20px;white-space:nowrap}
+.filters button.active{background:#e50914;border-color:#e50914}
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.card{background:#171b25;border-radius:9px;overflow:hidden}
-.poster{height:145px;display:flex;align-items:center;justify-content:center;font-size:40px;background:linear-gradient(135deg,#27213d,#141b2b)}
-.card h3{font-size:15px;padding:10px 10px 4px}
-.card p{font-size:12px;color:#aaa;padding:0 10px 12px}
-.search{width:100%;padding:13px;border-radius:7px;border:1px solid #444;background:#171b25;color:white;margin-bottom:15px}
-select{padding:10px;background:#171b25;color:white;border:1px solid #444;border-radius:5px}
-footer{text-align:center;padding:25px;color:#999;background:#10131c;font-size:13px}
+.card{background:#171923;border-radius:9px;overflow:hidden;
+min-width:0;cursor:pointer}
+.poster{height:190px;display:flex;align-items:center;
+justify-content:center;text-align:center;padding:10px;
+font-size:22px;font-weight:bold}
+.p1{background:linear-gradient(145deg,#5b163b,#17102d)}
+.p2{background:linear-gradient(145deg,#123b62,#101020)}
+.p3{background:linear-gradient(145deg,#713d12,#1d1020)}
+.p4{background:linear-gradient(145deg,#174b3e,#101622)}
+.p5{background:linear-gradient(145deg,#40205e,#131321)}
+.p6{background:linear-gradient(145deg,#79232b,#18121e)}
+.card h3{font-size:15px;padding:10px 9px 4px}
+.card p{font-size:12px;color:#aaa;padding:0 9px 12px}
+.tag{color:#e50914;font-size:11px}
+#playerBox{display:none;background:#14151d;padding:15px;
+border-radius:10px;margin-top:15px}
+video{width:100%;border-radius:8px;background:black}
+.close{float:right;background:#333;color:white;border:0;
+padding:7px 12px;border-radius:5px;margin-bottom:10px}
+#playerTitle{margin:10px 0}
+footer{text-align:center;background:#101116;padding:30px;
+color:#aaa;font-size:13px;line-height:2}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -34,65 +64,148 @@ footer{text-align:center;padding:25px;color:#999;background:#10131c;font-size:13
 <nav>
 <a href="#">Home</a>
 <a href="#movies">Movies</a>
+<a href="#series">Series</a>
 </nav>
 </header>
 
 <div class="hero">
-<p>WELCOME TO MAYANK STREAM</p>
-<h1>Unlimited Entertainment</h1>
-<p>Movies, Web Series, Anime & More.</p>
-<button class="btn" onclick="document.getElementById('movies').scrollIntoView()">Explore Now</button>
+<small>WELCOME TO MAYANK STREAM</small>
+<h1>Unlimited<br>Entertainment</h1>
+<p>Movies • Web Series • Anime • Multiple Languages</p>
+<button class="btn" onclick="document.getElementById('movies').scrollIntoView()">
+EXPLORE NOW
+</button>
 </div>
 
+<section>
+<h2>Search & Explore</h2>
+<input class="search" id="search"
+placeholder="Search movies, series, anime..."
+oninput="filterContent()">
+
+<div class="filters">
+<button class="active" onclick="setFilter('all',this)">All</button>
+<button onclick="setFilter('Hindi',this)">Hindi</button>
+<button onclick="setFilter('English',this)">English</button>
+<button onclick="setFilter('Tamil',this)">Tamil</button>
+<button onclick="setFilter('Telugu',this)">Telugu</button>
+<button onclick="setFilter('Anime',this)">Anime</button>
+</div>
+</section>
+
 <section id="movies">
-<h2>Explore Movies</h2>
-<input class="search" id="search" placeholder="Search movies..." oninput="filterMovies()">
-<br>
-<select id="language" onchange="filterMovies()">
-<option value="all">All Languages</option>
-<option>Hindi</option>
-<option>English</option>
-<option>Tamil</option>
-<option>Telugu</option>
-</select>
+<h2>🔥 Trending Now</h2>
+<div class="cards" id="movieList">
+
+<div class="card" data-lang="Hindi" data-name="free demo film"
+onclick="playDemo()">
+<div class="poster p1">FREE<br>DEMO FILM</div>
+<h3>Free Demo Film</h3>
+<p>English • Demo Video</p>
+</div>
+
+<div class="card" data-lang="English" data-name="action collection">
+<div class="poster p2">ACTION<br>COLLECTION</div>
+<h3>Action Collection</h3>
+<p>English • Coming Soon</p>
+</div>
+
+<div class="card" data-lang="Tamil" data-name="cinema collection">
+<div class="poster p3">CINEMA<br>COLLECTION</div>
+<h3>Tamil Cinema</h3>
+<p>Tamil • Coming Soon</p>
+</div>
+
+<div class="card" data-lang="Telugu" data-name="telugu collection">
+<div class="poster p4">TELUGU<br>COLLECTION</div>
+<h3>Telugu Cinema</h3>
+<p>Telugu • Coming Soon</p>
+</div>
+
+<div class="card" data-lang="Anime" data-name="anime world">
+<div class="poster p5">ANIME<br>WORLD</div>
+<h3>Anime World</h3>
+<p>Anime • Coming Soon</p>
+</div>
+
+<div class="card" data-lang="Hindi" data-name="hindi collection">
+<div class="poster p6">HINDI<br>COLLECTION</div>
+<h3>Hindi Collection</h3>
+<p>Hindi • Coming Soon</p>
+</div>
+
+</div>
+
+<div id="playerBox">
+<button class="close" onclick="closePlayer()">CLOSE ✕</button>
+<h3 id="playerTitle">Free Demo Film</h3>
+<video id="video" controls playsinline>
+<source src="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+Your browser does not support video.
+</video>
+<p style="color:#aaa;font-size:12px;margin-top:8px">
+Free demonstration video. Only authorized videos can be added.
+</p>
+</div>
+</section>
+
+<section id="series">
+<h2>📺 Web Series</h2>
+<div class="poster p2" style="border-radius:9px">
+WEB SERIES COLLECTION
+</div>
 </section>
 
 <section>
-<h2>Popular Categories</h2>
-<div class="cards">
-<div class="card"><div class="poster">🎬</div><h3>Movies</h3><p>Explore movies</p></div>
-<div class="card"><div class="poster">📺</div><h3>Web Series</h3><p>Explore series</p></div>
-<div class="card"><div class="poster">🎌</div><h3>Anime</h3><p>Explore anime</p></div>
-<div class="card"><div class="poster">🌍</div><h3>International</h3><p>Explore worldwide content</p></div>
-</div>
-</section>
-
-<section id="library">
-<h2>Featured Collection</h2>
-<div class="cards" id="movieList">
-<div class="card" data-language="Hindi"><div class="poster">🎥</div><h3>Hindi Collection</h3><p>Hindi • Movies</p></div>
-<div class="card" data-language="English"><div class="poster">🌟</div><h3>English Collection</h3><p>English • Movies</p></div>
-<div class="card" data-language="Tamil"><div class="poster">🎞️</div><h3>Tamil Collection</h3><p>Tamil • Movies</p></div>
-<div class="card" data-language="Telugu"><div class="poster">🍿</div><h3>Telugu Collection</h3><p>Telugu • Movies</p></div>
+<h2>🎌 Anime Zone</h2>
+<div class="poster p5" style="border-radius:9px">
+EXPLORE ANIME
 </div>
 </section>
 
 <footer>
-<p>MAYANK STREAM</p>
+<strong style="color:#e50914">MAYANK STREAM</strong>
+<p>One Place. Unlimited Entertainment.</p>
 <p>Created by Mayank</p>
 <p>© 2026 MAYANK STREAM</p>
 </footer>
 
 <script>
-function filterMovies(){
-let q=document.getElementById('search').value.toLowerCase();
-let lang=document.getElementById('language').value;
+let selectedLanguage='all';
+
+function setFilter(language,button){
+selectedLanguage=language;
+document.querySelectorAll('.filters button')
+.forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+filterContent();
+}
+
+function filterContent(){
+let query=document.getElementById('search').value.toLowerCase();
 document.querySelectorAll('#movieList .card').forEach(card=>{
-let matchName=card.innerText.toLowerCase().includes(q);
-let matchLang=lang==='all'||card.dataset.language===lang;
-card.style.display=matchName&&matchLang?'block':'none';
+let name=card.dataset.name;
+let lang=card.dataset.lang;
+let matchName=name.includes(query);
+let matchLanguage=selectedLanguage==='all'||
+lang===selectedLanguage;
+card.style.display=matchName&&matchLanguage?'block':'none';
 });
 }
+
+function playDemo(){
+let box=document.getElementById('playerBox');
+box.style.display='block';
+box.scrollIntoView({behavior:'smooth'});
+}
+
+function closePlayer(){
+let video=document.getElementById('video');
+video.pause();
+video.currentTime=0;
+document.getElementById('playerBox').style.display='none';
+}
 </script>
+
 </body>
 </html>
